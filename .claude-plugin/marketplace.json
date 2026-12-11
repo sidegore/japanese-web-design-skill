@@ -1,0 +1,19 @@
+{
+  "name": "japanese-web-design-skill",
+  "owner": { "name": "sidegore" },
+  "metadata": {
+    "description": "Japanese web design skill for Claude Code",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "japanese-web-design",
+      "source": "./",
+      "description": "日本らしい繊細で余白の多いウェブデザインのためのスキル",
+      "version": "0.1.0",
+      "author": { "name": "sidegore" },
+      "category": "design",
+      "keywords": ["design", "japanese", "typography", "web-design"]
+    }
+  ]
+}

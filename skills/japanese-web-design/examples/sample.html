@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>茶寮 しずく — サンプル</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Shippori+Mincho:wght@500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <style>
+    /* トーン: shinise と editorial の中間（明朝見出し＋ゴシック本文） */
+    :root {
+      --color-paper: #f7f5f1;
+      --color-paper-2: #efebe4;
+      --color-accent: #6b7a5e;
+    }
+
+    /* 写真の代わりのプレースホルダー（実案件では img に差し替え） */
+    .ph { background: linear-gradient(160deg, #cfc6b4, #a89c86); }
+    .ph--green { background: linear-gradient(160deg, #b4bca4, #8d977c); }
+    .ph--sand { background: linear-gradient(160deg, #e3dccd, #cbc2ae); }
+
+    /* Header */
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: var(--space-3) var(--gutter);
+    }
+    .site-header__logo { font-family: var(--font-display); font-size: 18px; letter-spacing: 0.2em; }
+    .site-header__nav { display: flex; gap: var(--space-4); }
+    .site-header__nav a { font-family: var(--font-latin); font-size: 13px; letter-spacing: 0.14em; }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 7fr 5fr; align-items: center;
+      min-block-size: 100svh; padding-block: var(--space-7) var(--space-6);
+      column-gap: var(--space-6);
+    }
+    .hero__photo { aspect-ratio: 4 / 5; }
+    .hero__copy { display: grid; justify-items: center; row-gap: var(--space-5); }
+    .hero__sub { text-transform: none; line-height: 1.9; letter-spacing: 0.08em; }
+
+    /* Section head */
+    .sec-head { display: grid; row-gap: var(--space-2); margin-block-end: var(--space-6); }
+    .sec-head__label::before {
+      content: ""; display: inline-block; inline-size: 5px; block-size: 5px;
+      margin-inline-end: 0.9em; vertical-align: middle; border-radius: 50%; background: var(--color-accent);
+    }
+    .sec-head__title { font-family: var(--font-display); font-size: var(--h2-size); letter-spacing: var(--h2-tracking); font-weight: 500; line-height: 1.6; }
+
+    /* Intro 3col */
+    .layout-3col {
+      display: grid; grid-template-columns: 2fr 3fr 5fr; column-gap: var(--space-5); align-items: start;
+      border-block-start: var(--line-width) solid var(--color-line); padding-block-start: var(--space-4);
+    }
+    .intro__title { font-family: var(--font-display); font-size: var(--h2-size); letter-spacing: var(--h2-tracking); font-weight: 500; line-height: 1.8; }
+
+    /* Features */
+    .features { display: grid; row-gap: var(--space-7); }
+    .feature { display: grid; grid-template-columns: 6fr 5fr; column-gap: var(--space-6); align-items: end; }
+    .feature:nth-child(even) { grid-template-columns: 5fr 6fr; }
+    .feature:nth-child(even) .feature__photo { order: 2; }
+    .feature__photo { aspect-ratio: 3 / 4; }
+    .feature:nth-child(even) .feature__photo { aspect-ratio: 4 / 3; }
+    .feature__num { font-family: var(--font-latin); font-size: 44px; line-height: 1; color: var(--color-ink-mute); }
+    .feature__title { margin-block: var(--space-3); font-family: var(--font-display); font-size: 22px; letter-spacing: 0.1em; font-weight: 500; line-height: 1.7; }
+    .feature__text { color: var(--color-ink-sub); max-inline-size: 26em; }
+
+    /* News */
+    .news { border-block-start: var(--line-width) solid var(--color-line); }
+    .news__item {
+      display: grid; grid-template-columns: 8em 6em 1fr; align-items: baseline; column-gap: var(--space-3);
+      padding-block: var(--space-3); border-block-end: var(--line-width) solid var(--color-line);
+      transition: opacity var(--dur-hover) var(--ease-out);
+    }
+    .news__item:hover { opacity: 0.6; }
+    .news__date, .news__cat { font-family: var(--font-latin); font-size: 14px; letter-spacing: 0.08em; color: var(--color-ink-sub); }
+
+    /* Button */
+    .btn {
+      display: inline-flex; align-items: center; gap: 1.4em; margin-block-start: var(--space-5);
+      padding: 1em 2.2em; border: var(--line-width) solid currentColor; font-size: 14px; letter-spacing: 0.12em;
+      transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+    }
+    .btn .arrow { transition: translate var(--dur-hover) var(--ease-out); }
+    .btn:hover { background: var(--color-ink); color: var(--color-paper); }
+    .btn:hover .arrow { translate: 4px 0; }
+
+    /* Footer */
+    .site-footer { background: var(--color-paper-2); padding-block: var(--space-7) var(--space-4); }
+    .site-footer__inner { display: flex; justify-content: space-between; gap: var(--space-5); }
+    .site-footer__addr { font-size: 13px; color: var(--color-ink-sub); }
+    .site-footer__nav { display: grid; row-gap: var(--space-1); font-family: var(--font-latin); font-size: 14px; letter-spacing: 0.12em; }
+    .site-footer__copy { margin-block-start: var(--space-7); padding-block-start: var(--space-3); border-block-start: var(--line-width) solid var(--color-line); font-size: 11px; color: var(--color-ink-mute); }
+
+    @media (max-width: 767px) {
+      .site-header__nav { display: none; }
+      .hero { grid-template-columns: 1fr; row-gap: var(--space-5); padding-block: var(--space-7) var(--space-6); }
+      .hero__copy { order: -1; }
+      .hero__catch { font-size: 30px; }
+      .layout-3col, .feature, .feature:nth-child(even) { grid-template-columns: 1fr; row-gap: var(--space-3); }
+      .feature:nth-child(even) .feature__photo { order: 0; }
+      .news__item { grid-template-columns: auto 1fr; }
+      .news__title { grid-column: 1 / -1; }
+      .site-footer__inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-header__logo" href="#">茶寮 しずく</a>
+    <nav class="site-header__nav" aria-label="メイン">
+      <a href="#about">About</a><a href="#features">Tea</a><a href="#news">News</a><a href="#access">Access</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <figure class="hero__photo photo ph" role="img" aria-label="茶室の写真"></figure>
+      <div class="hero__copy">
+        <h1 class="hero__catch tategaki">一服の、<br>しずけさを。</h1>
+        <p class="hero__sub label">A quiet moment,<br>in a single cup of tea.</p>
+      </div>
+    </section>
+
+    <section id="about" class="section container layout-3col reveal">
+      <p class="label">About Us,</p>
+      <h2 class="intro__title">急がない時間を、<br>丁寧に淹れる。</h2>
+      <div class="prose">
+        <p>茶寮しずくは、京都の小さな路地にある日本茶の店です。産地を訪ね、作り手と話し、季節ごとに選んだ茶葉だけをお出ししています。</p>
+        <p>一杯のお茶に向き合う時間は、慌ただしい日々の中で、自分を取り戻すための余白でありたいと考えています。</p>
+        <a class="btn" href="#">しずくについて <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+      <header class="sec-head">
+        <p class="sec-head__label label">Our Tea</p>
+        <h2 class="sec-head__title">しずくのお茶</h2>
+      </header>
+      <ol class="features">
+        <li class="feature reveal">
+          <figure class="feature__photo photo ph--green" role="img" aria-label="茶畑の写真"></figure>
+          <div class="feature__body">
+            <p class="feature__num">01</p>
+            <h3 class="feature__title">産地を訪ね、<br>作り手から選ぶ。</h3>
+            <p class="feature__text">静岡、宇治、八女。毎年畑に足を運び、その年いちばんの茶葉を作り手と一緒に選んでいます。</p>
+          </div>
+        </li>
+        <li class="feature reveal">
+          <figure class="feature__photo photo ph--sand" role="img" aria-label="急須の写真"></figure>
+          <div class="feature__body">
+            <p class="feature__num">02</p>
+            <h3 class="feature__title">温度と時間を、<br>一煎ずつ。</h3>
+            <p class="feature__text">茶葉ごとに湯の温度と蒸らし時間を変え、二煎目、三煎目の移ろいまで楽しめるようにお淹れします。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="news" class="section container reveal">
+      <header class="sec-head">
+        <p class="sec-head__label label">News</p>
+        <h2 class="sec-head__title">お知らせ</h2>
+      </header>
+      <ul class="news">
+        <li><a class="news__item" href="#"><time class="news__date" datetime="2026-12-01">2026.12.01</time><span class="news__cat">Info</span><span class="news__title">年末年始の営業について</span></a></li>
+        <li><a class="news__item" href="#"><time class="news__date" datetime="2026-11-12">2026.11.12</time><span class="news__cat">Tea</span><span class="news__title">冬の限定茶「ほうじ焙煎・霜月」を始めました</span></a></li>
+        <li><a class="news__item" href="#"><time class="news__date" datetime="2026-10-03">2026.10.03</time><span class="news__cat">Event</span><span class="news__title">茶葉の飲み比べ会を開催します</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="access" class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <p class="site-header__logo">茶寮 しずく</p>
+          <p class="site-footer__addr">〒600-0000 京都府京都市下京区〇〇町 12<br>11:00 – 18:00（水曜定休）</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="サイトマップ">
+          <a href="#about">About</a><a href="#features">Tea</a><a href="#news">News</a><a href="#access">Access</a>
+        </nav>
+      </div>
+      <p class="site-footer__copy">© 2026 Saryo Shizuku</p>
+    </div>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

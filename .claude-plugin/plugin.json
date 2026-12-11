@@ -1,0 +1,8 @@
+{
+  "name": "japanese-web-design",
+  "description": "日本らしい繊細で余白の多いウェブデザイン（縦書きコピー、細く淡い罫線、角の揃った写真、和文タイポグラフィ）を設計・実装・レビューするためのスキル。",
+  "version": "0.1.0",
+  "author": { "name": "sidegore" },
+  "license": "MIT",
+  "keywords": ["design", "japanese", "typography", "web-design", "css", "tategaki"]
+}

@@ -1,0 +1,146 @@
+/* ==========================================================
+   Japanese Web Design — tokens & base
+   トーンに合わせて :root の値だけを上書きして使う。
+   コンポーネント側では生の HEX / px を書かず、必ず変数を参照する。
+   ========================================================== */
+
+:root {
+  /* --- Font --- */
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-display: "Shippori Mincho", "Yu Mincho", serif;
+  --font-latin: "Cormorant Garamond", serif;
+
+  /* --- Color: 墨と紙 --- */
+  --color-ink: #161718;
+  --color-ink-sub: #666666;
+  --color-ink-mute: #a8a8a8;
+  --color-paper: #fbfaf8;
+  --color-paper-2: #f3f1ee;
+  --color-line: rgb(22 23 24 / 0.18);
+  --color-accent: #ad261c;
+
+  /* --- Type scale --- */
+  --body-size: 15px;
+  --body-leading: 2;
+  --body-tracking: 0.05em;
+  --label-size: 12px;
+  --label-tracking: 0.16em;
+  --h2-size: clamp(22px, 2.4vw, 30px);
+  --h2-tracking: 0.12em;
+  --catch-size: clamp(28px, 3.6vw, 48px);
+  --catch-tracking: 0.1em;
+
+  /* --- Space --- */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+  --space-7: 160px;
+  --space-8: 240px;
+  --section-space: clamp(96px, 14vw, 240px);
+  --gutter: clamp(20px, 5vw, 80px);
+  --container: 1280px;
+
+  /* --- Shape --- */
+  --radius: 0;
+  --line-width: 1px;
+
+  /* --- Motion --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-reveal: 1.2s;
+  --dur-hover: 0.4s;
+}
+
+/* --- Base --- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  letter-spacing: var(--body-tracking);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+img { display: block; max-inline-size: 100%; block-size: auto; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+:focus-visible {
+  outline: var(--line-width) solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+/* --- Utilities --- */
+.container {
+  inline-size: min(100% - var(--gutter) * 2, var(--container));
+  margin-inline: auto;
+}
+
+.section { padding-block: var(--section-space); }
+
+.label {
+  font-family: var(--font-latin);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  color: var(--color-ink-sub);
+  text-transform: uppercase;
+}
+
+.tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-display);
+  font-size: var(--catch-size);
+  letter-spacing: var(--catch-tracking);
+  line-height: 1.6;
+  font-weight: 500;
+}
+.tategaki .tcy { text-combine-upright: all; }
+
+.prose {
+  max-inline-size: 32em;
+  text-align: justify;
+  text-justify: inter-character;
+}
+.prose > * + * { margin-block-start: 1.8em; }
+
+.photo {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.photo > img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.rule { border-block-start: var(--line-width) solid var(--color-line); }
+
+/* --- Motion --- */
+.reveal {
+  opacity: 0;
+  translate: 0 32px;
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    translate var(--dur-reveal) var(--ease-out);
+}
+.reveal.is-in { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; translate: none; transition: none; }
+}
